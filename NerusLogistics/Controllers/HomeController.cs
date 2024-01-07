@@ -15,6 +15,29 @@ namespace NerusLogistics.Controllers
 
 		public IActionResult Index()
 		{
+
+			// Load resumen trips
+			var tripsResumen = new List<TripResumenViewModel>{
+				new TripResumenViewModel(),
+				new TripResumenViewModel(),
+				new TripResumenViewModel(),
+				new TripResumenViewModel(),
+				new TripResumenViewModel()
+			};
+
+			// Load resumen card
+			var resumenCards = new List<ResumenCardViewModel>
+            {
+                new ResumenCardViewModel("Ordenes", 24),
+                new ResumenCardViewModel("Viajes", 20),
+                new ResumenCardViewModel("Indicador3", 22),
+                new ResumenCardViewModel("Indicador4", 17)
+            };
+
+
+			ViewData["TripsResumen"] = tripsResumen;
+			ViewData["ResumenCards"] = resumenCards;
+
 			return View();
 		}
 

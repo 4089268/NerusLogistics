@@ -1,0 +1,29 @@
+@model TripResumenViewModel
+<div>
+    <div class="flex gap-2">
+        <div class="" style="width: 20rem;">
+
+            <div class="mb-4">
+                <div class="text-md font-bold">VIAJE</div>
+                <a href="/trip/121200123" class="ml-auto text-xs underline text-sky-400 w-full truncate"> @Model.Id </a>
+            </div>
+
+            <div class="grid grid-cols-2 text-center">
+                <div class="uppercase text-md py-2">Desde</div>
+                <div class="uppercase text-md py-2">Hasta</div>
+                
+                <div class="font-bold">Ciudad Victoria</div>
+                <div class="font-bold">Monterrey</div>
+                
+                <div class=" italic"> 11/Ene/23</div>
+                <div class=" italic"> 12/Ene/23 </div>
+            </div>
+        </div>
+
+        <div class="w-full">
+            @* <div id="@("map_" + Model.Id.ToString() )" class="w-full h-full bg-sky-200"></div> *@
+            <div id="map" class="w-full h-full bg-sky-200"></div>
+        </div>
+    </div>
+
+<div>
