@@ -12,7 +12,7 @@
     @{
         var resumenItems = (List<ResumenCardViewModel>) ViewData["ResumenCards"]!;
         foreach(ResumenCardViewModel resumenCard in resumenItems){
-            <partial name="Partials/Card" model="resumenCard" />
+            <partial name="Card" model="resumenCard" />
         }
     }
 </div>

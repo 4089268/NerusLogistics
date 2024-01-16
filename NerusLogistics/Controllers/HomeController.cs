@@ -28,10 +28,10 @@ namespace NerusLogistics.Controllers
 			// Load resumen card
 			var resumenCards = new List<ResumenCardViewModel>
             {
-                new ResumenCardViewModel("Ordenes", 24),
-                new ResumenCardViewModel("Viajes", 20),
-                new ResumenCardViewModel("Indicador3", 22),
-                new ResumenCardViewModel("Indicador4", 17)
+                new ResumenCardViewModel("Ordenes", "24"),
+                new ResumenCardViewModel("Viajes",  "20"),
+                new ResumenCardViewModel("Indicador3", "22"),
+                new ResumenCardViewModel("Indicador4", "17")
             };
 
 

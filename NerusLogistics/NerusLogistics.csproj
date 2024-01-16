@@ -11,6 +11,10 @@
 	<UpToDateCheckBuilt Include="tailwind.config.js" Set="Css" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
   <Target Name="Tailwind" BeforeTargets="Build">
 	  <Exec Command="npm run css:build" />
   </Target>

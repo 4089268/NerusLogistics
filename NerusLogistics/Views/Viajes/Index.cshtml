@@ -1,0 +1,95 @@
+﻿@model NerusLogistics.Models.ViajeResumenMensual
+@{
+    ViewData["Title"] = "Viajes";
+}
+@functions{
+    IEnumerable<ViajeResumen> UltimosViajes()
+    {
+        return @Model.Ultimos;
+    }
+}
+
+<div class="mt-4 flex gap-4 justify-around mx-auto w-full max-w-screen-xl">
+    @{
+        var resumeCards = (List<ResumenCardViewModel>) ViewData["ResumeCards"]!;
+        foreach(ResumenCardViewModel item in resumeCards)
+        {
+            <partial name="Card" model="item" />
+        }
+    }
+</div>
+
+<div class="mt-4 grid grid-cols-3 gap-4 justify-around mx-auto w-full px-6">
+    
+    <div class="col-span-2 w-full h-[50vh] bg-white border rounded-lg shadow">
+        <div class="h-full overflow-scroll">
+            <partial name="Partials/ViajesTable" model="UltimosViajes()"  />
+        </div>
+    </div>
+
+    <div class="w-full h-[50vh] bg-white border rounded-lg shadow">
+        <canvas id="chartPie"></canvas>
+
+        <canvas id="chartPie2"></canvas>
+    </div>
+
+</div>
+
+
+<div class="mt-4 gap-4 justify-around mx-auto w-full px-6">
+    <div class="col-span-2 w-full h-[50vh] bg-white border rounded-lg shadow">
+       <canvas id="chartBars"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" integrity="sha512-ZwR1/gSZM3ai6vCdI+LVF1zSq/5HznD3ZSTk7kajkaj4D292NLuduDCO1c/NT8Id+jE58KYLKT7hXnbtryGmMg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            const data = {
+                labels: [
+                    'Red',
+                    'Blue',
+                    'Yellow'
+                ],
+                datasets: [{
+                    label: 'My First Dataset',
+                    data: [300, 50, 100],
+                    backgroundColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(54, 162, 235)',
+                        'rgb(255, 205, 86)'
+                    ],
+                    hoverOffset: 4
+                }]
+            };
+            const config = {
+                type: 'doughnut',
+                data: data,
+            };
+            const myChart = new Chart( document.getElementById("chartPie"), config );
+            
+            const data2 = [
+                { year: 2010, count: 10 },
+                { year: 2011, count: 20 },
+                { year: 2012, count: 15 },
+                { year: 2013, count: 25 },
+                { year: 2014, count: 22 },
+                { year: 2015, count: 30 },
+                { year: 2016, count: 28 },
+            ];
+            const config2 = {
+                type: 'bar',
+                data: {
+                    labels: data2.map(row => row.year),
+                    datasets: [ {
+                        label: 'Acquisitions by year',
+                        data: data2.map(row => row.count)
+                    } ]
+                }
+            };
+            const myChart2 = new Chart( document.getElementById("chartBars"), config2 )
+        });
+    </script>
+}
