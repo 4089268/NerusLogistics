@@ -9,7 +9,7 @@ using Newtonsoft.Json.Converters;
 
 namespace NerusLogistics.Data
 {
-    public class SAFWebapiService(IHttpClientFactory httpClientFactory)
+    public partial class SAFWebapiService(IHttpClientFactory httpClientFactory)
     {    
         public async Task<IEnumerable<ViajeResumen>?> UltimosViajes()
         {
